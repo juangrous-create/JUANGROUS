@@ -323,7 +323,7 @@ a{color:inherit;text-decoration:none}
 .logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
 .logo{position:relative;height:clamp(110px,22vh,190px);border-radius:14px;border:1px solid #2a2a2e;background:linear-gradient(170deg,rgba(30,30,33,.9),rgba(10,10,11,.95));display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.4vw,18px);overflow:hidden;transition:border-color .3s,transform .4s var(--ez)}
 .logo:hover,.logo:focus-visible{border-color:#7a7a80;transform:translateY(-4px)}
-.logo .wm{flex:1;display:grid;place-items:center;font:700 clamp(16px,1.7vw,24px)/1 var(--hd);letter-spacing:-.03em;text-align:center;text-transform:uppercase;transition:transform .5s var(--ez),color .3s;color:#cfcfd4}
+.logo .wm{flex:1;display:grid;place-items:center;font:700 clamp(15px,1.6vw,23px)/1.05 var(--hd);letter-spacing:-.03em;text-align:center;text-transform:uppercase;transition:transform .5s var(--ez),color .3s;color:#cfcfd4}
 .logo .wm img{max-width:70%;max-height:56px;object-fit:contain;filter:grayscale(1) brightness(1.6)}
 .logo:hover .wm{transform:scale(1.05);color:#fff}
 .logo .lf{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tx2)}
@@ -333,13 +333,13 @@ a{color:inherit;text-decoration:none}
 </style>
 <section class="scene" data-r="clientes" aria-label="Clientes y proyectos">
   <div class="clw">
-    <div class="hdr rv"><h2 tabindex="-1">Clientes y proyectos</h2><p>Cada marca abre su caso: qué necesitaba, qué propuse y qué desarrollamos juntos.</p></div>
+    <div class="hdr rv"><h2 tabindex="-1">Clientes y proyectos</h2><div class="arrows"><span id="cpage"></span><button id="cprev" aria-label="Clientes anteriores">‹</button><button id="cnext" aria-label="Más clientes">›</button></div></div>
     <div class="logos" id="logos"></div>
   </div>
 </section>
 
 <style>
-.cs{width:100%;max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,24px)}
+.cs{width:100%;max-width:1320px;margin:auto;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,24px)}
 .ch-top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .back{font-size:13px;color:var(--tx2);display:inline-flex;gap:8px;align-items:center;min-height:40px}
 .back:hover{color:#fff}
@@ -352,16 +352,34 @@ a{color:inherit;text-decoration:none}
 .cid .lg img{width:72%;height:72%;object-fit:contain}
 .cid h2{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.045em}
 .cid p{color:var(--tx2);font-size:13px;margin-bottom:6px}
-.cs .tabs{display:flex;margin:0}
+.cs .tabs{display:flex;margin:0 0 18px}
 .cpg{border-top:1px solid rgba(255,255,255,.08);padding-top:clamp(14px,2.6vh,26px);min-height:min(42vh,360px)}
 .cpg .pg{display:none}.cpg .pg.on{display:grid;animation:rise .45s var(--ez) both}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
 .blk h3{font:500 13px Inter;color:var(--tx2);letter-spacing:0;margin-bottom:8px}
 .blk p{font-size:clamp(15px,1.25vw,18px);line-height:1.5;max-width:56ch}
-.media{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.chd h2{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.045em}
+.chd .cx{max-width:52ch;color:#cfcfd4;font-size:15px;line-height:1.45}.chd .cx span{color:var(--tx2)}
+.galw{position:relative}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal::-webkit-scrollbar{display:none}
+.gal .it{margin:0;flex:0 0 clamp(270px,25vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.gal .fr2{position:relative;height:min(58vh,560px);border-radius:14px;overflow:hidden;border:1px solid #2e2e32;background:#111113}
+.gal iframe{position:absolute;left:0;top:-56px;width:100%;height:calc(100% + 300px);border:0;background:#111113}
+.gal .ph{display:grid;place-items:center;color:#5f5f63;font-size:13px;border-style:dashed}
+.gal figcaption{font:500 13.5px var(--hd);color:var(--tx2);letter-spacing:-.01em}
+.gnav{position:absolute;top:calc(min(58vh,560px)/2 - 24px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,9,.75);backdrop-filter:blur(6px);font-size:22px;z-index:2;transition:border-color .2s}
+.gnav:hover{border-color:#fff}.gp{left:-12px}.gn{right:-12px}
+@media(max-width:760px){.gal .it{flex-basis:82vw}.gal .fr2{height:min(56vh,520px)}.gnav{display:none}.chd .cx{font-size:13.5px}}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.work{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:76px;padding:14px 16px;border-radius:12px;border:1px solid #2e2e32;background:linear-gradient(170deg,rgba(30,30,33,.9),rgba(10,10,11,.95));transition:border-color .25s,transform .35s var(--ez);animation:rise .5s calc(var(--i) * .04s) var(--ez) both}
+.work b{font:500 15px/1.25 var(--hd);letter-spacing:-.01em}
+.work span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx2)}
+.work:hover{border-color:#8a8a90;transform:translateY(-3px)}.work:hover span{color:#fff}
 .media figure{margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid #2c2c30;background:#111113}
 .media img,.media video{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:repeat(2,minmax(0,1fr))}.cs .tabs button{padding:8px 10px;font-size:12.5px}}
+@media(max-width:760px){.works{grid-template-columns:minmax(0,1fr)}.work{min-height:58px;padding:11px 14px}.two{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:repeat(2,minmax(0,1fr))}.cs .tabs button{padding:8px 10px;font-size:12.5px}}
 </style>
 <section class="scene" data-r="caso" aria-label="Caso de cliente">
   <div class="cs" id="caso"></div>
@@ -530,16 +548,33 @@ const CONFIG = {
       incluye:['Estrategia de marketing','Dirección creativa','Planificación de campañas','Producción audiovisual','Diseño y edición','Gestión de contenidos','Publicidad en Meta y Google','Análisis de resultados','Coordinación de profesionales'] },
   ],
 
-  /* Casos: completá cada campo con información real. material = lista de imágenes/videos: {src:'', tipo:'img'|'video'} */
+  /* Casos: contexto, participación y trabajos (links a publicaciones). resultados: solo datos reales y verificables. */
   clientes: [
-    { slug:'abasto-shopping', nombre:'Abasto Shopping', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'ms-joven', nombre:'MS Joven', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'tanfulness', nombre:'Tanfulness', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'full-contact-tv', nombre:'Full Contact TV', logo:'', contexto:'Programa dedicado a los deportes de combate y las artes marciales de la TV argentina, con distribución en YouTube, Instagram y TikTok.', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'monaco-arquitectura', nombre:'Mónaco Arquitectura', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'dorrego-bar', nombre:'Dorrego Bar', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'hipopotamo-bar', nombre:'Hipopótamo Bar', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
-    { slug:'dga', nombre:'DGA', logo:'', contexto:'', necesidad:'', propuesta:'', desarrollo:'', participacion:'', material:[], resultados:'' },
+    { slug:'abasto-shopping', nombre:'Abasto Shopping', rubro:'Shopping · Eventos', logo:'', contexto:'Coberturas audiovisuales para Abasto Shopping: aperturas de marcas, eventos con artistas y la temporada navideña.', participacion:'Producción y cobertura audiovisual de punta a punta, junto a mi equipo.', resultados:'', trabajos:[{t:'Cobertura 360 de Navidad',url:'https://www.instagram.com/p/Dgv8yjkB74W/'},{t:'Papá Noel en Abasto',url:'https://www.instagram.com/p/Dg0yE55OZv_/'},{t:'Spreen en Abasto',url:'https://www.instagram.com/p/DUrFtTojhZt/'},{t:'Evento de Un Poco de Ruido',url:'https://www.instagram.com/p/Ddua4KFn-95/'},{t:'Apertura de Decathlon',url:'https://www.instagram.com/p/Dez1fUbCpe9/'},{t:'Apertura de Miniso',url:'https://www.instagram.com/p/DesSUGLCY4t/'}] },
+    { slug:'dale-play-records', nombre:'Dale Play Records', rubro:'Sello discográfico', logo:'', contexto:'Producciones para Dale Play Records con artistas del sello e invitados.', participacion:'Producción integral: fotografía, filmación, sonido, iluminación y dirección técnica.', resultados:'', trabajos:[{t:'Produciendo con Dale Play',url:'https://www.instagram.com/p/DdqAuIUuNJe/'},{t:'Producción integral',url:'https://www.instagram.com/p/DZQIpiUDiEg/'},{t:'No Te Va Gustar',url:'https://www.instagram.com/p/DXvNljWuD74/'},{t:'Foto para No Te Va Gustar',url:'https://www.instagram.com/p/DXnMg61jlNY/'},{t:'Zeballos',url:'https://www.instagram.com/p/DXIopNQDnqH/'},{t:'Junket de prensa',url:'https://www.instagram.com/p/DUWt-jzjvwL/'},{t:'Grecas en Kopi',url:'https://www.instagram.com/p/DUrDYjqDqR7/'},{t:'La Joaqui',url:'https://www.instagram.com/p/DNinSI-uWMK/'}] },
+    { slug:'tanfulness', nombre:'Tanfulness', rubro:'Experiencias', logo:'', contexto:'Primeros eventos presenciales de Tanfulness, en Paseo La Plaza.', participacion:'Producción ejecutiva y operativa integral: ticketing, presupuesto, contratación de proveedores y coordinación del equipo.', resultados:'', trabajos:[{t:'Evento en Paseo La Plaza',url:'https://www.instagram.com/p/DaBNvWglF6o/'},{t:'Producción ejecutiva de los eventos',url:'https://www.instagram.com/p/DZWBonAjrNX/'}] },
+    { slug:'full-contact-tv', nombre:'Full Contact TV', rubro:'Programa de TV', logo:'', contexto:'Programa dedicado a los deportes de combate y las artes marciales de la TV argentina, con distribución en YouTube, Instagram y TikTok.', participacion:'', resultados:'', trabajos:[{t:'Produciendo Full Contact TV',url:'https://www.instagram.com/p/DesWf9iCvPi/'}] },
+    { slug:'plaza-dorrego-bar', nombre:'Plaza Dorrego Bar', rubro:'Gastronomía', logo:'', contexto:'Producción para Plaza Dorrego Bar: construir una estética y un concepto para el lugar, no solo grabarlo.', participacion:'Dirección y producción audiovisual, junto a TINO.', resultados:'', trabajos:[{t:'Producción para Plaza Dorrego',url:'https://www.instagram.com/p/DW2bTlQDvJ5/'},{t:'Contenido con TINO Partners',url:'https://www.instagram.com/p/DfKM29UDVhh/'},{t:'Contenido con TINO Partners II',url:'https://www.instagram.com/p/DfKKC_2kXx9/'},{t:'Talentos con marcas',url:'https://www.instagram.com/p/DZDEVEzjn2n/'}] },
+    { slug:'dga', nombre:'Distribuidora DGA', rubro:'Distribución', logo:'', contexto:'Producción de contenido para Distribuidora DGA, pensada para construir marca y no solo mostrar productos.', participacion:'', resultados:'', trabajos:[{t:'Producción para DGA',url:'https://www.instagram.com/p/DW2ZwQKjrc8/'}] },
+    { slug:'nobrand', nombre:'NoBrand', rubro:'Indumentaria', logo:'', contexto:'Campañas y producción de producto para NoBrand.', participacion:'Producción general, idea, guion, dirección creativa, scouting y locaciones, coordinación del equipo y dirección de actores.', resultados:'', trabajos:[{t:'Campaña',url:'https://www.instagram.com/p/DM8knw7ulpM/'},{t:'Campaña Hot Sale',url:'https://www.instagram.com/p/DNnjJguOEPh/'},{t:'Video de producto',url:'https://www.instagram.com/p/DQCsEb_Dvdb/'},{t:'Producción audiovisual',url:'https://www.instagram.com/p/DfKMci5DVJn/'},{t:'Producciones para la marca',url:'https://www.instagram.com/p/DfKKaRyEVKe/'}] },
+    { slug:'cruza', nombre:'Cruza', rubro:'Eventos · Shows', logo:'', contexto:'Aftermovies y coberturas de shows en vivo en Cruza Recoleta y Cruza Polo.', participacion:'', resultados:'', trabajos:[{t:'Hernán y La Champions Liga',url:'https://www.instagram.com/p/DO9uuSVjuHX/'},{t:'Cruza Recoleta',url:'https://www.instagram.com/p/DPL-HuQDs0G/'},{t:'Cruza Polo',url:'https://www.instagram.com/p/DPB4u1BDh80/'},{t:'Max Carra x Gordon\'s',url:'https://www.instagram.com/p/DNQoWJhuRFG/'},{t:'Halloween x Dr. Lemon',url:'https://www.instagram.com/p/DRKgOAfjtCi/'}] },
+    { slug:'c-baila', nombre:'C Baila Fiesta', rubro:'Fiestas · Shows', logo:'', contexto:'Coberturas, aftermovies y POVs de shows en C Baila.', participacion:'', resultados:'', trabajos:[{t:'Cobertura',url:'https://www.instagram.com/p/De-g9jqucdN/'},{t:'Aftermovie',url:'https://www.instagram.com/p/DSDTJCZjtkx/'},{t:'Laty Lam, El Polaco y 18 Kilates',url:'https://www.instagram.com/p/DT4Ac55DkH0/'},{t:'Recap y backstage',url:'https://www.instagram.com/p/DMGWs0cO7Es/'},{t:'POV Chili Fernández',url:'https://www.instagram.com/p/DMGMVo_O31n/'},{t:'POV Hernán y La Champions Liga',url:'https://www.instagram.com/p/DMGHYrROgcC/'}] },
+    { slug:'bares-notables', nombre:'La Giralda y La Ópera', rubro:'Bares notables', logo:'', contexto:'Cobertura audiovisual y edición en vivo para La Noche de los Bares Notables. Clientes desde hace más de 3 años.', participacion:'', resultados:'', trabajos:[{t:'La Noche de los Bares Notables',url:'https://www.instagram.com/p/Dd48f90ur0b/'},{t:'La Giralda',url:'https://www.instagram.com/p/DP4SXTHjile/'}] },
+    { slug:'la-mala', nombre:'La Mala', rubro:'Fiestas', logo:'', contexto:'Recaps y aftermovies para las fiestas de La Mala.', participacion:'', resultados:'', trabajos:[{t:'Recap',url:'https://www.instagram.com/p/DRuaBSWDpNM/'},{t:'Aftermovie',url:'https://www.instagram.com/p/DNTKi_ku-U8/'},{t:'Carnaval x Smirnoff',url:'https://www.instagram.com/p/DMY8A6nObfg/'}] },
+    { slug:'novomatic', nombre:'Novomatic', rubro:'Eventos corporativos', logo:'', contexto:'Cobertura completa de Novomatic en SAGSE, en el Hilton Puerto Madero.', participacion:'', resultados:'', trabajos:[{t:'SAGSE en el Hilton Puerto Madero',url:'https://www.instagram.com/p/DOpUDLUjrHl/'}] },
+    { slug:'smell', nombre:'Smell', rubro:'Spot publicitario', logo:'', contexto:'Spot publicitario para Smell.', participacion:'Pre-producción, coordinación y dirección del equipo.', resultados:'', trabajos:[{t:'Spot publicitario',url:'https://www.instagram.com/p/DOGqGEhjlvh/'}] },
+    { slug:'desden-wines', nombre:'Desden Wines', rubro:'Vinos', logo:'', contexto:'Cápsula de contenido en el festival BAT y cobertura del evento Generación Dorada.', participacion:'', resultados:'', trabajos:[{t:'Cápsula en el festival BAT',url:'https://www.instagram.com/p/DbGiYAWFL5V/'},{t:'Evento Generación Dorada',url:'https://www.instagram.com/p/DKvNxBnOmvX/'}] },
+    { slug:'wg-sustentable', nombre:'WG Sustentable', rubro:'Marca', logo:'', contexto:'Cápsulas de contenido para WG Sustentable.', participacion:'', resultados:'', trabajos:[{t:'Cápsula',url:'https://www.instagram.com/p/DRw33Rqjk2l/'},{t:'Contenido con TINO Partners',url:'https://www.instagram.com/p/DfKJsRit5Dm/'}] },
+    { slug:'ledger', nombre:'Ledger', rubro:'Tecnología', logo:'', contexto:'Recap del evento de Ledger y Coincustody.', participacion:'', resultados:'', trabajos:[{t:'Recap',url:'https://www.instagram.com/p/DRpYROejpYe/'}] },
+    { slug:'elige-de-la-gambeta', nombre:'Elige de la Gambeta', rubro:'Show · Teatro Broadway', logo:'', contexto:'Evento de Elige de la Gambeta en el Teatro Broadway.', participacion:'Organización de fotografía y producción del recap general del evento.', resultados:'', trabajos:[{t:'Recap del evento',url:'https://www.instagram.com/p/DLYUqCEu4fP/'}] },
+    { slug:'duki', nombre:'Duki', rubro:'Junket de prensa', logo:'', contexto:'Junket de prensa previo a los shows en River.', participacion:'Cobertura audiovisual del junket.', resultados:'', trabajos:[{t:'Duki en River',url:'https://www.instagram.com/p/DOMNxfeDv7o/'}] },
+    { slug:'nubia', nombre:'Nubia Argentina', rubro:'Marca', logo:'', contexto:'Contenido de Nubia con Margarita Si Te Quiere y Brisa Albornoz.', participacion:'', resultados:'', trabajos:[{t:'Nubia x Margarita Si Te Quiere',url:'https://www.instagram.com/p/DdjiGQaO9H0/'}] },
+    { slug:'tudo-muito-gostoso', nombre:'Tudo Muito Gostoso', rubro:'Gastronomía', logo:'', contexto:'Contenido audiovisual para Tudo Muito Gostoso.', participacion:'', resultados:'', trabajos:[{t:'Video',url:'https://www.instagram.com/p/DeP7T-auSaV/'},{t:'Video II',url:'https://www.instagram.com/p/DQr9WTRDoO2/'}] },
+    { slug:'infinite-eyewear', nombre:'Infinite Eyewear', rubro:'Anteojos', logo:'', contexto:'Contenido de Infinite Eyewear junto a Mil Vidas.', participacion:'', resultados:'', trabajos:[{t:'Infinite Eyewear x Mil Vidas',url:'https://www.instagram.com/p/DQcUymwDtwX/'}] },
+    { slug:'revelio', nombre:'Revelio Teatro Musical', rubro:'Teatro', logo:'', contexto:'Fotografía para Revelio Teatro Musical.', participacion:'', resultados:'', trabajos:[{t:'Fotos',url:'https://www.instagram.com/p/DMx91zrOGM_/'}] },
+    { slug:'ms-joven', nombre:'MS Joven', rubro:'', logo:'', contexto:'', participacion:'', resultados:'', trabajos:[] },
+    { slug:'monaco-arquitectura', nombre:'Mónaco Arquitectura', rubro:'', logo:'', contexto:'', participacion:'', resultados:'', trabajos:[] },
+    { slug:'hipopotamo-bar', nombre:'Hipopótamo Bar', rubro:'', logo:'', contexto:'', participacion:'', resultados:'', trabajos:[] },
   ],
 
   /* Testimonios reales: {nombre, cargo, empresa, texto, proyecto, foto:'', video:''} */
@@ -681,19 +716,24 @@ let t0=performance.now();
 
 /* ---------- Clientes y casos ---------- */
 const wm=c=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.nombre)}">`:esc(c.nombre);
-$('#logos').innerHTML=CONFIG.clientes.map((c,i)=>`<a class="logo rv" style="--d:${.08+i*.05}s" href="#caso-${c.slug}" aria-label="Ver caso ${esc(c.nombre)}"><span class="wm">${wm(c)}</span><span class="lf"><span>Ver caso</span>${AR}</span></a>`).join('');
+let cp=0;const PER=8,pages=Math.ceil(CONFIG.clientes.length/PER);
+function drawClients(){const L=CONFIG.clientes.slice(cp*PER,cp*PER+PER);
+  $('#logos').innerHTML=L.map((c,i)=>`<a class="logo" style="animation:rise .55s ${i*.04}s var(--ez) both" href="#caso-${c.slug}" aria-label="Ver caso ${esc(c.nombre)}"><span class="wm">${wm(c)}</span><span class="lf"><span>${esc(c.rubro||'Ver caso')}</span>${AR}</span></a>`).join('');
+  $('#cpage').textContent=`${cp+1} / ${pages}`;$('#cprev').disabled=cp===0;$('#cnext').disabled=cp===pages-1}
+$('#cprev').onclick=()=>{if(cp>0){cp--;drawClients()}};$('#cnext').onclick=()=>{if(cp<pages-1){cp++;drawClients()}};
+drawClients();
 const blk=(t,v)=>`<div class="blk"><h3>${t}</h3>${v?`<p>${esc(v)}</p>`:PEND}</div>`;
+const emb=u=>u.replace(/\/?$/,'/')+'embed/';
 function fillCase(c){
-  const L=CONFIG.clientes,i=L.indexOf(c),pv=L[(i-1+L.length)%L.length],nx=L[(i+1)%L.length];
-  const mat=c.material.length?`<div class="pg media">${c.material.map(m=>`<figure>${m.tipo==='video'?`<video src="${esc(m.src)}" controls preload="metadata" playsinline></video>`:`<img src="${esc(m.src)}" alt="${esc(c.nombre)}" loading="lazy">`}</figure>`).join('')}</div>`:`<div class="pg">${PEND.replace('Contenido','Fotos, videos y piezas reales del proyecto: material')}</div>`;
-  $('#caso').innerHTML=`<div class="ch-top rv"><a class="back" href="#clientes">← Clientes y proyectos</a><div class="arrows"><span>${i+1} / ${L.length}</span><a href="#caso-${pv.slug}" aria-label="Caso anterior: ${esc(pv.nombre)}">‹</a><a href="#caso-${nx.slug}" aria-label="Caso siguiente: ${esc(nx.nombre)}">›</a></div></div>
-  <div class="cid rv" style="--d:.06s"><div class="lg">${c.logo?`<img src="${esc(c.logo)}" alt="">`:esc(initials(c.nombre))}</div><div><p>Caso</p><h2 tabindex="-1">${esc(c.nombre)}</h2></div></div>
-  <div class="cpgw rv" style="--d:.14s" data-pg><div class="tabs" role="tablist"><button role="tab">Contexto</button><button role="tab">Propuesta</button><button role="tab">Mi rol</button><button role="tab">Material</button><button role="tab">Resultados</button></div>
-  <div class="cpg"></div></div>`;
-  const w=$('#caso .cpgw'),box=w.querySelector('.cpg');
-  box.innerHTML=`<div class="pg two">${blk('Contexto del proyecto',c.contexto)}${blk('Qué necesitaba el cliente',c.necesidad)}</div><div class="pg two">${blk('Qué propuse',c.propuesta)}${blk('Qué desarrollamos',c.desarrollo)}</div><div class="pg two">${blk('Mi participación específica',c.participacion)}</div>${mat}<div class="pg two">${blk('Resultados verificables',c.resultados)}</div>`;
-  box.querySelectorAll(':scope>.pg').forEach(p=>w.appendChild(p));box.remove();
-  w.classList.add('cpg');pager(w);
+  const L=CONFIG.clientes,i=L.indexOf(c),pv=L[(i-1+L.length)%L.length],nx=L[(i+1)%L.length],T=c.trabajos||[];
+  cp=Math.floor(i/PER);drawClients();
+  $('#caso').innerHTML=`<div class="ch-top rv"><a class="back" href="#clientes">← Clientes y proyectos</a><div class="arrows"><a href="#caso-${pv.slug}" aria-label="Caso anterior: ${esc(pv.nombre)}">‹</a><a href="#caso-${nx.slug}" aria-label="Caso siguiente: ${esc(nx.nombre)}">›</a></div></div>
+  <div class="chd rv" style="--d:.06s"><div><p class="kk">${esc(c.rubro||'Caso')}</p><h2 tabindex="-1">${esc(c.nombre)}</h2></div>${c.contexto||c.participacion?`<p class="cx">${esc(c.contexto)}${c.participacion?` <span>${esc(c.participacion)}</span>`:''}</p>`:''}</div>
+  <div class="galw rv" style="--d:.14s"><div class="gal" id="gal">${T.length?T.map((t,k)=>`<figure class="it"><div class="fr2"><iframe src="${esc(emb(t.url))}" title="${esc(t.t)}" loading="${k<3?'eager':'lazy'}" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><figcaption>${esc(t.t)}</figcaption></figure>`).join(''):[1,2,3].map(()=>`<figure class="it"><div class="fr2 ph">Material a sumar</div></figure>`).join('')}</div>
+  ${T.length>1?`<button class="gnav gp" aria-label="Anterior">‹</button><button class="gnav gn" aria-label="Siguiente">›</button>`:''}</div>`;
+  const g=$('#gal'),step=()=>g.querySelector('.it').getBoundingClientRect().width+14;
+  $('#caso .gp')?.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
+  $('#caso .gn')?.addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
 }
 
 /* ---------- Testimonios ---------- */
@@ -756,6 +796,7 @@ function route(){
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
   if(e.key==='Escape'&&cur?.dataset.r!=='inicio')location.hash='inicio';
+  if(cur?.dataset.r==='clientes'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))$(e.key==='ArrowLeft'?'#cprev':'#cnext').click();
   if(cur?.dataset.r==='testimonios'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))stepT(e.key==='ArrowLeft'?-1:1);
   if(cur?.dataset.r==='caso'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const a=$$('#caso .arrows a')[e.key==='ArrowLeft'?0:1];location.hash=a.getAttribute('href').slice(1)}
 });
